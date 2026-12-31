@@ -18,7 +18,11 @@ jobs:
           sudo apt-get install -y git zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev autopoint gettext
           pip install buildozer "cython<3.1" setuptools
       - name: Build APK
-        run: buildozer android debug
+        run: |
+          buildozer android debug || true
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;37.0.0"
+          buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
           name: chess-apk
